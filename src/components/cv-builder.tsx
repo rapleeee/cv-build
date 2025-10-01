@@ -1639,7 +1639,6 @@ export function CVBuilder() {
                       {compareReport && compareVersion && (
                         <ComparePanel
                           report={compareReport}
-                          version={compareVersion}
                           onClose={handleCloseCompare}
                         />
                       )}
@@ -1808,10 +1807,6 @@ function AlertBox({ title, description }: AlertBoxProps) {
     </div>
   );
 }
-
-type ResumePreviewProps = {
-  data: ResumeFormData;
-};
 
 type ResumePreviewProps = {
   data: ResumeFormData;

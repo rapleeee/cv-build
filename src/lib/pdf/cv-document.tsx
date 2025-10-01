@@ -106,7 +106,15 @@ const styles = StyleSheet.create({
   },
 });
 
-export function ResumeDocument({ data }: { data: ResumeFormData }) {
+export function createResumeDocument(data: ResumeFormData) {
+  return (
+    <Document>
+      <ResumeDocumentContent data={data} />
+    </Document>
+  );
+}
+
+function ResumeDocumentContent({ data }: { data: ResumeFormData }) {
   const { profile, experiences, education, projects, organizations, certificates, skills } = data;
   const contactItems = [
     profile.email,
@@ -213,7 +221,7 @@ export function ResumeDocument({ data }: { data: ResumeFormData }) {
           const projectItems = filterProjects(projects);
           if (projectItems.length === 0) return null;
           return (
-            <Section title="Proyek">
+        <Section title="Proyek">
               {projectItems.map((project) => (
                 <View key={project.id} style={styles.experienceItem} wrap={false}>
                   <View style={styles.experienceHeader}>
@@ -289,8 +297,11 @@ type SectionProps = {
 };
 
 function Section({ title, children, isFirst = false }: SectionProps) {
+  const sectionStyles = isFirst
+    ? [styles.section, styles.sectionFirst]
+    : [styles.section];
   return (
-    <View style={[styles.section, isFirst && styles.sectionFirst]} wrap>
+    <View style={sectionStyles} wrap>
       <Text style={styles.sectionTitle}>{title}</Text>
       {children}
     </View>

@@ -11,6 +11,7 @@ export function SignOutButton() {
   const [loading, setLoading] = useState(false);
 
   const handleSignOut = async () => {
+    if (!supabase) return;
     setLoading(true);
     await supabase.auth.signOut();
     router.push("/");
@@ -23,7 +24,7 @@ export function SignOutButton() {
       type="button"
       onClick={handleSignOut}
       className={buttonStyles({ variant: "ghost", className: "text-slate-600 hover:text-slate-900" })}
-      disabled={loading}
+      disabled={loading || !supabase}
     >
       {loading ? "Keluar..." : "Keluar"}
     </button>
